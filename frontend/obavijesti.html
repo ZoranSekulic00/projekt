@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--link rel="stylesheet" href="css/stilovi.css"-->
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <title>Nacionalni parkovi - obavijesti</title>
+    <script>
+        function oznaci(){
+            let li = document.getElementsByTagName("li")
+            for (let i=0; i<li.length; i++){
+                li[i].style.backgroundColor="red" //document.getElementsByTagName("body")[0].backgroundColor
+            }
+            this.style.backgroundColor="yellow"
+        }
+        function ispisiNapomenu(){
+            document.write("<div>Napomena: Registrirani korisnici mogu primati detalje o najavljenim izletima u svom pretincu e-pošte</div>")
+        }
+        function ispisiPodnozje(){
+            document.write("<footer class='w3-container w3-blue' id='okvir'>"+
+                "<h5>Nacionalni parkovi Republike Hrvatske, 2026</h5></footer>")
+        }
+    </script>
+</head>
+<body>
+    <nav class="w3-bar w3-black">
+        <a href="pocetna.html" class="w3-bar-item w3-button w3-mobile">Početna stranica</a>
+        <a href="vodici.html" class="w3-bar-item w3-button w3-mobile">Vodiči</a>
+        <a href="multimedija.html" class="w3-bar-item w3-button w3-mobile">Multimedija</a>
+        <a href="obavijesti.html" class="w3-bar-item w3-button w3-mobile">Obavijesti</a>
+        <a href="unosture.html" class="w3-bar-item w3-button w3-mobile">Unos ture</a> 
+        <a href="rezervacija.html" class="w3-bar-item w3-button w3-mobile">Rezervacija</a>
+        <a href="unoskorisnika.html" class="w3-bar-item w3-button w3-mobile">Unos korisnika</a>
+        <a href="ture.html" class="w3-bar-item w3-button w3-mobile">Predviđeni izleti</a>
+    </nav>
+    <div class="w3-container w3-blue">
+        <h1>Nacionalni parkovi</h1>
+    </div>
+    <div class="w3-container w3-pale-blue">
+        <h2 id="podnaslov">Obavijesti</h2>
+    </div>
+    <script>
+         ispisiNapomenu()
+    </script>
+    <div class="w3-container tijelo">
+        <ol>
+            <li>6.2.2026. izlet na Brijunima, vodi Iva Butorac</li>
+            <li>30.1.2026. izlet na Plitvice, vodi Petar Perušić</li>
+        </ol>
+    </div>
+    <script>
+        let li = document.getElementsByTagName("li")
+        for (let i=1; i<li.length; i++){
+            li[i].addEventListener("click", oznaci, false)
+        }
+        ispisiPodnozje()
+    </script>
+</body>
+</html>

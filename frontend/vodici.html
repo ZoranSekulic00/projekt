@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--link rel="stylesheet" href="css/stilovi.css"-->
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <title>Nacionalni parkovi - vodici</title>
+    <script>
+        function ispisVodica(){
+            let vodici = ["Iva Butorac, ibutorac@gmail.com","Petar Perušić, pperusic@gmail.com","Antonio Marković, amarkovic@gmail.com","Majda Višnjić, mvisnjic@gmail.com"]
+            for (var i=0; i<vodici.length; i++){
+
+                document.write("<li>"+vodici[i]+"</li>")
+            }
+        }
+    
+        function ispisiObavijest(){
+            document.write("<div>Obavijest: Korisnici mogu kontaktirati navedene vodiče svakim radnim danom od 8h do 20h</div>")
+        }
+        function ispisiPodnozje(){
+            document.write("<footer class='w3-container w3-blue' id='okvir'>"+
+                "<h5>Nacionalni parkovi Republike Hrvatske, 2026</h5></footer>")
+        }
+        //jednolinijski komentar
+        /* 
+            višelinijski komentar
+            Zadatak: kreirati funkciju ispisiPodnozje() i u nju ubaciti ispis iz elementa <footer>
+        */
+        function promijeniPodnaslov(){
+            document.getElementById("podnaslov").innerHTML = "Trenutni vodiči"
+        }
+</script>
+</head>
+<body>
+    <nav class="w3-bar w3-black">
+        <a href="pocetna.html" class="w3-bar-item w3-button w3-mobile">Početna stranica</a>
+        <a href="vodici.html" class="w3-bar-item w3-button w3-mobile">Vodiči</a>
+        <a href="multimedija.html" class="w3-bar-item w3-button w3-mobile">Multimedija</a>
+        <a href="obavijesti.html" class="w3-bar-item w3-button w3-mobile">Obavijesti</a>
+        <a href="unosture.html" class="w3-bar-item w3-button w3-mobile">Unos ture</a>
+        <a href="rezervacija.html" class="w3-bar-item w3-button w3-mobile">Rezervacija</a>
+        <a href="unoskorisnika.html" class="w3-bar-item w3-button w3-mobile">Unos korisnika</a>
+        <a href="ture.html" class="w3-bar-item w3-button w3-mobile">Predviđeni izleti</a>
+    </nav>
+    <div class="w3-container w3-blue">
+        <h1>Nacionalni parkovi</h1>
+    </div>
+    <div class="w3-container w3-pale-blue">
+        <h2 id="podnaslov">Vodiči po nacionalnim parkovima</h2>
+    </div>
+    <div class="w3-container tijelo">
+        <ol>
+            <script>
+                ispisVodica()
+            </script>
+        </ol>
+    </div>
+    <script>
+        ispisiObavijest()
+        console.log("Test")
+        ispisiPodnozje()
+        promijeniPodnaslov()
+    </script>
+
+</body>
+</html>

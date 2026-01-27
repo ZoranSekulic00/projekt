@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--link rel="stylesheet" href="css/stilovi.css"-->
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>Nacionalni parkovi - unos korisnika</title>
+    <script>
+        function provjeri(){
+            let ime = document.getElementById("ime").value
+            let prezime = document.getElementById("prezime").value
+            document.getElementById("provjera").innerHTML = "<div>Ime:"+ime+"</div><div>Prezime:"+prezime+"</div>"
+            console.log(ime)
+        }
+        function posalji(){
+            let ime = document.getElementById("ime").value
+            let prezime = document.getElementById("prezime").value
+            let email = document.getElementById("email").value
+    
+            console.log("ime"+ime)
+            let korisnici = {
+                ime: ime,
+                prezime: prezime,
+                email: email
+            }
+            console.log("korisnici"+korisnici.ime)
+            axios.post('http://localhost:3000/addkorisnik', JSON.stringify(korisnici), 
+                {headers: {'Content-Type': 'application/json'}})
+                .then(response => {
+                    console.log(response);
+                    alert("Poslano!");
+                })
+                .catch(error => {
+                    console.log("error", error)
+                })
+        }
+    </script>
+</head>
+<body>
+    <nav class="w3-bar w3-black">
+        <a href="pocetna.html" class="w3-bar-item w3-button w3-mobile">Početna stranica</a>
+        <a href="vodici.html" class="w3-bar-item w3-button w3-mobile">Vodiči</a>
+        <a href="multimedija.html" class="w3-bar-item w3-button w3-mobile">Multimedija</a>
+        <a href="obavijesti.html" class="w3-bar-item w3-button w3-mobile">Obavijesti</a>
+        <a href="unosture.html" class="w3-bar-item w3-button w3-mobile">Unos ture</a>
+        <a href="rezervacija.html" class="w3-bar-item w3-button w3-mobile">Rezervacija</a>
+        <a href="unoskorisnika.html" class="w3-bar-item w3-button w3-mobile">Unos korisnika</a>
+        <a href="ture.html" class="w3-bar-item w3-button w3-mobile">Predviđeni izleti</a>
+    </nav>
+    <div class="w3-container w3-blue">
+        <h1>Nacionalni parkovi</h1>
+    </div>
+    <div class="w3-container w3-pale-blue">
+        <h2>Unos korisnika</h2>
+    </div>
+    <div class="w3-container">
+        <label class="w3-text-blue"><b>Ime</b></label>
+        <input class="w3-input w3-border" type="text" id="ime">
+
+        <label class="w3-text-blue"><b>Prezime</b></label>
+        <input class="w3-input w3-border" type="text" id="prezime">
+
+        <label class="w3-text-blue"><b>Email</b></label>
+        <input class="w3-input w3-border" type="text" id="email">
+        
+
+        <button class="w3-btn w3-black" onclick="posalji()">Spremi</button>
+    </div>
+    <div id="provjera"></div>
+    <footer class="w3-container w3-blue" id="okvir">
+        <h5>Nacionalni parkovi Republike Hrvatske, 2026.</h5>
+    </footer>
+</body>
+
+</html>
